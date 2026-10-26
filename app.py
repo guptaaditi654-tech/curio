@@ -10,6 +10,7 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "curio-local-key")
 
+
 # Connect to the Curio database.
 def connect_database():
     return mysql.connector.connect(
@@ -17,8 +18,11 @@ def connect_database():
         port=int(os.getenv("MYSQLPORT", os.getenv("MYSQL_PORT", "3306"))),
         user=os.getenv("MYSQLUSER", os.getenv("MYSQL_USER")),
         password=os.getenv("MYSQLPASSWORD", os.getenv("MYSQL_PASSWORD")),
-        database=os.getenv("MYSQLDATABASE", os.getenv("MYSQL_DATABASE", "curio"))
+        database=os.getenv("MYSQLDATABASE", os.getenv("MYSQL_DATABASE", "curio")),
+        ssl_ca="/etc/secrets/aiven-ca.pem",
+        ssl_verify_cert=True
     )
+
 
 
 db = connect_database()
